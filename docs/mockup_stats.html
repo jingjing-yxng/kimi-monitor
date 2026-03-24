@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f3f4f6;
+    padding: 20px;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+header {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 24px;
+}
+h1 { font-size: 2rem; color: #111827; margin-bottom: 8px; }
+.subtitle { color: #6b7280; font-size: 1.1rem; }
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+}
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.tab-btn {
+    padding: 12px 24px;
+    border: none;
+    background: white;
+    color: #6b7280;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.tab-btn.active {
+    background: #6366f1;
+    color: white;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+}
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #6366f1;
+    margin-bottom: 8px;
+}
+.stat-label {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+.log-section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.log-section h3 {
+    margin-bottom: 16px;
+    color: #374151;
+}
+.log-output {
+    background: #111827;
+    color: #f3f4f6;
+    padding: 16px;
+    border-radius: 8px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    max-height: 300px;
+    overflow-y: auto;
+    line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚀 Kimi Monitor</h1>
+        <p class="subtitle">AI-Powered PR Intelligence System</p>
+        <div class="status-bar">
+            <span class="status-dot"></span>
+            <span>Online</span>
+            <span style="color:#d1d5db">|</span>
+            <span>Interval: 15 min</span>
+            <span style="color:#d1d5db">|</span>
+            <span>Last run: 2 min ago</span>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn">🚨 Alerts</button>
+        <button class="tab-btn active">📊 Stats</button>
+        <button class="tab-btn">⚙️ Settings</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">42</div>
+            <div class="stat-label">Total Alerts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Unprocessed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">2m</div>
+            <div class="stat-label">Last Run</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">3d 4h</div>
+            <div class="stat-label">Uptime</div>
+        </div>
+    </div>
+
+    <div class="log-section">
+        <h3>Recent Activity</h3>
+        <pre class="log-output">[2024-03-24T10:45:32] [INFO] ================================================================
+[2024-03-24T10:45:32] [INFO] 🚀 KIMI MONITOR CYCLE STARTING
+[2024-03-24T10:45:32] [INFO] ================================================================
+[2024-03-24T10:45:35] [INFO] 📡 PHASE 1: Parallel News Collection
+[2024-03-24T10:45:38] [INFO]   ✅ 'Cursor AI news' → 5 items
+[2024-03-24T10:45:41] [INFO]   ✅ 'Kimi k1.5 model' → 3 items
+[2024-03-24T10:45:44] [INFO] Total collected: 28 items
+[2024-03-24T10:45:44] [INFO] Unique after dedup: 12
+[2024-03-24T10:45:45] [INFO] 🎯 PHASE 2: Evaluating Importance
+[2024-03-24T10:45:45] [INFO] 🚨 (100) Cursor announces deep integration with Claude...
+[2024-03-24T10:45:45] [INFO] 🚨 (85) Kimi k1.5 sets new benchmark...
+[2024-03-24T10:45:46] [INFO] 🎨 PHASE 3: Generating Campaign Strategies
+[2024-03-24T10:45:46] [INFO] Processing: Cursor announces deep integration...
+[2024-03-24T10:45:48] [INFO]   ✅ Alert #42 created
+[2024-03-24T10:45:48] [INFO] Processing: Kimi k1.5 sets new benchmark...
+[2024-03-24T10:45:50] [INFO]   ✅ Alert #43 created
+[2024-03-24T10:45:50] [INFO] ================================================================
+[2024-03-24T10:45:50] [INFO] ✅ CYCLE COMPLETE - Alerts created: 2
+[2024-03-24T10:45:50] [INFO] ================================================================</pre>
+    </div>
+</div>
+</body>
+</html>

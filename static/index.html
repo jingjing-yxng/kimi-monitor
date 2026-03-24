@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimi Monitor - PR Intelligence</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Kimi Monitor</h1>
+            <p class="subtitle">AI-Powered PR Intelligence System</p>
+            <div class="status-bar">
+                <span id="status-indicator" class="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+                <span class="divider">|</span>
+                <span>Interval: 15 min</span>
+                <span class="divider">|</span>
+                <span id="last-run">-</span>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="alerts">🚨 Alerts</button>
+            <button class="tab-btn" data-tab="stats">📊 Stats</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+        </nav>
+
+        <!-- Alerts Tab -->
+        <section id="alerts-tab" class="tab-content active">
+            <div class="actions">
+                <button id="refresh-btn" class="btn btn-secondary">🔄 Refresh</button>
+                <button id="trigger-btn" class="btn btn-primary">▶️ Run Monitor Now</button>
+            </div>
+
+            <div id="alerts-list" class="alerts-list">
+                <div class="loading">Loading alerts...</div>
+            </div>
+        </section>
+
+        <!-- Stats Tab -->
+        <section id="stats-tab" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-alerts">-</div>
+                    <div class="stat-label">Total Alerts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="unprocessed-alerts">-</div>
+                    <div class="stat-label">Unprocessed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="last-run-stat">-</div>
+                    <div class="stat-label">Last Run</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="uptime">-</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+            </div>
+
+            <div class="log-section">
+                <h3>Recent Activity</h3>
+                <pre id="activity-log" class="log-output">Monitor started...</pre>
+            </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="settings-tab" class="tab-content">
+            <div class="settings-card">
+                <h3>Monitor Configuration</h3>
+                <div class="setting-row">
+                    <label>Check Interval</label>
+                    <span>15 minutes</span>
+                </div>
+                <div class="setting-row">
+                    <label>Importance Threshold</label>
+                    <span>60/100</span>
+                </div>
+                <div class="setting-row">
+                    <label>Max Alerts Per Run</label>
+                    <span>3</span>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3>Search Sources</h3>
+                <ul class="source-list">
+                    <li>Kimi AI news</li>
+                    <li>Cursor AI news</li>
+                    <li>Claude Code updates</li>
+                    <li>GitHub Copilot news</li>
+                    <li>AI coding industry</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Alert Detail Modal -->
+    <div id="alert-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Alert Detail</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Alert content loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

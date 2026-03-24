@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f3f4f6;
+    padding: 20px;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+header {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 24px;
+}
+h1 { font-size: 2rem; color: #111827; margin-bottom: 8px; }
+.subtitle { color: #6b7280; font-size: 1.1rem; }
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+}
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.tab-btn {
+    padding: 12px 24px;
+    border: none;
+    background: white;
+    color: #6b7280;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.tab-btn.active {
+    background: #6366f1;
+    color: white;
+}
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.btn-primary {
+    background: #6366f1;
+    color: white;
+}
+.btn-secondary {
+    background: white;
+    color: #6b7280;
+    border: 1px solid #d1d5db;
+}
+.alert-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+    border-left: 4px solid #f59e0b;
+}
+.alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+.alert-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #111827;
+    flex: 1;
+}
+.alert-score {
+    background: #ef4444;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.alert-meta {
+    display: flex;
+    gap: 16px;
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+}
+.alert-reason {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚀 Kimi Monitor</h1>
+        <p class="subtitle">AI-Powered PR Intelligence System</p>
+        <div class="status-bar">
+            <span class="status-dot"></span>
+            <span>Online</span>
+            <span style="color:#d1d5db">|</span>
+            <span>Interval: 15 min</span>
+            <span style="color:#d1d5db">|</span>
+            <span>Last run: 2 min ago</span>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active">🚨 Alerts</button>
+        <button class="tab-btn">📊 Stats</button>
+        <button class="tab-btn">⚙️ Settings</button>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-secondary">🔄 Refresh</button>
+        <button class="btn btn-primary">▶️ Run Monitor Now</button>
+    </div>
+
+    <div class="alert-card">
+        <div class="alert-header">
+            <div class="alert-title">Cursor announces deep integration with Claude - now powered by Anthropic</div>
+            <div class="alert-score">100/100</div>
+        </div>
+        <div class="alert-meta">
+            <span>📰 techcrunch.com</span>
+            <span>🕐 Mar 24, 10:45 AM</span>
+            <span>🆕 New</span>
+        </div>
+        <div class="alert-reason">Cursor 'powered by Claude' - Counter-campaign needed</div>
+    </div>
+
+    <div class="alert-card" style="border-left-color:#6366f1">
+        <div class="alert-header">
+            <div class="alert-title">Kimi k1.5 sets new benchmark for AI coding assistants</div>
+            <div class="alert-score">85/100</div>
+        </div>
+        <div class="alert-meta">
+            <span>📰 theverge.com</span>
+            <span>🕐 Mar 24, 09:30 AM</span>
+            <span>🆕 New</span>
+        </div>
+        <div class="alert-reason">Direct Kimi/Moonshot mention</div>
+    </div>
+
+    <div class="alert-card" style="border-left-color:#10b981; opacity:0.7">
+        <div class="alert-header">
+            <div class="alert-title">GitHub Copilot introduces new agent mode for complex tasks</div>
+            <div class="alert-score">65/100</div>
+        </div>
+        <div class="alert-meta">
+            <span>📰 github.blog</span>
+            <span>🕐 Mar 24, 08:15 AM</span>
+            <span>✅ Processed</span>
+        </div>
+        <div class="alert-reason">GitHub Copilot news</div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  kimi-monitor:
+    build: .
+    container_name: kimi-monitor
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=false
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - SECRET_KEY=change-this-in-production
+      - MONITOR_INTERVAL_MINUTES=15
+      - IMPORTANCE_THRESHOLD=60
+      - MAX_ALERTS_PER_RUN=3
+      - DATABASE_PATH=./data/alerts.db
+      - LOG_FILE=./data/monitor.log
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
