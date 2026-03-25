@@ -1,4 +1,4 @@
-# 🚀 Kimi Monitor
+# 🚀 The Daily Rundown
 
 AI-powered PR intelligence system that monitors social media and news for Kimi-related and AI industry developments, evaluates importance for PR campaigns, and generates comprehensive marketing strategies.
 
@@ -56,7 +56,7 @@ Track monitor performance, uptime, and view recent activity logs.
 
 ```bash
 # Clone and navigate
-cd kimi-monitor
+cd the-daily-rundown
 
 # Create virtual environment
 python -m venv venv
@@ -81,8 +81,8 @@ Visit `http://localhost:8000` to see the dashboard.
 docker-compose up --build
 
 # Or manually
-docker build -t kimi-monitor .
-docker run -p 8000:8000 -v $(pwd)/data:/app/data kimi-monitor
+docker build -t the-daily-rundown .
+docker run -p 8000:8000 -v $(pwd)/data:/app/data the-daily-rundown
 ```
 
 ### Deploy to Railway (Recommended)
@@ -195,7 +195,7 @@ For each high-importance alert, generates:
 ## Project Structure
 
 ```
-kimi-monitor/
+the-daily-rundown/
 ├── src/
 │   ├── main.py           # FastAPI app + scheduler
 │   ├── config.py         # Configuration
